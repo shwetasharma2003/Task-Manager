@@ -1,82 +1,94 @@
-# Task Manager with PHP and MySQL
-Simple Task Manager web app with PHP and MySQL.
+📝 Task Manager – Full Stack PHP & MySQL Web App
+📌 Overview
 
-[Complete TASK MANAGER Tutorial Playlist](https://www.youtube.com/watch?v=1rl36zxqZZw&list=PLBLPjjQlnVXXygeLVmd9mGNtgrHaBOFos)
+Task Manager is a full-stack web application built with PHP, MySQL, HTML, CSS, and JavaScript.
+It allows users to register, log in, and manage their daily tasks. The app demonstrates end-to-end development skills — frontend UI, backend logic, and database design.
+
+🚀 Features
+
+🔐 User Authentication – Register, Login, Logout with secure password handling
+
+🗂️ Task Management (CRUD) – Create, Read, Update, Delete tasks
+
+📅 Due Dates – Track deadlines for each task
+
+🏷️ Task Status – Mark tasks as Pending or Completed
+
+📊 Categorization – Organize tasks into categories (Work, Personal, etc.)
+
+📱 Responsive UI – Mobile-friendly design using Bootstrap
+
+🛠️ Tech Stack
+
+Frontend: HTML, CSS, Bootstrap, JavaScript
+
+Backend: PHP
+
+Database: MySQL
+
+Tools: XAMPP/WAMP, Git, VS Code
+
+📂 Project Structure
+task-manager/
+│── index.php           # Dashboard – view tasks
+│── login.php           # User login
+│── register.php        # User signup
+│── logout.php          # Logout functionality
+│── add-task.php        # Create new task
+│── edit-task.php       # Update task
+│── delete-task.php     # Delete task
+│── includes/           # Config, header, footer
+│── assets/             # CSS, JS, Images
+│── database/taskdb.sql # MySQL schema
+
+🗄️ Database Schema
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  email VARCHAR(100) UNIQUE,
+  password VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE tasks (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT,
+  title VARCHAR(255),
+  description TEXT,
+  status ENUM('Pending','Completed') DEFAULT 'Pending',
+  due_date DATE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+▶️ How to Run
+
+Install XAMPP/WAMP.
+
+Clone this repository inside the htdocs/ folder.
+
+git clone https://github.com/your-username/task-manager.git
 
 
+Import database/taskdb.sql into MySQL.
 
-## Support Developer
-1. Subscribe & Share my YouTube Channel - https://bit.ly/vijay-thapa-online-courses
-2. Add a Star 🌟  to this 👆 Repository
+Start Apache & MySQL from XAMPP.
 
-## Donate
+Open in browser:
 
-**[PayPal](https://bit.ly/support-vijay-thapa)**
+http://localhost/task-manager/
 
-**[Buy me a Coffee  ☕️](https://www.buymeacoffee.com/vijaythapa)**
+📌 Future Improvements
 
-**Donate by wire transfer:** E-Mail at *donate@vijaythapa.com* for wire transfer details. 
+✅ Add priority levels (High, Medium, Low)
 
+✅ Add progress dashboard using Chart.js
 
-## Technologies Used
-1. Core PHP Programming Language (Procedural Programming)
-2. MySQL Database
-3. HTML
-4. CSS
+✅ Add email reminders for upcoming deadlines
 
-## How to Download and Run on your PC?
+✅ Multi-user collaboration (shared task lists)
 
-### Pre-Requisites:
+📜 License
 
-1. Download and Install XAMPP
+This project is open-source and available under the MIT License.
 
-[Click Here to Download](https://www.apachefriends.org/index.html)
-
-2. Install any Text Editor (Sublime Text or Visual Studio Code or Atom or Brackets)
-
-### Installation
-
-1. Download as as Zip or Clone this project
-2. Move this project to Root Directory
-```
-Local Disc C: -> xampp -> htdocs -> 'this project'
-```
-*Local Disk C is the location where xampp was installed*
-
-3. Open XAMPP Control Panel and Start 'Apache' and 'MySQL'
-
-4. Import Database
-
-a. Open 'phpmyadmin' in your browser
-b. Create a Database
-c. Import the SQL file provided with this project
-
-5. Make Changes to settings
-
-Go to 'config' folder and Open 'constants.php' file. Then make changes on following constants
-```php
-<?php 
-//Start Session
-session_start();
-
-//Create Constants to save Database Credentials
-define('LOCALHOST', 'localhost');
-define('DB_USERNAME', 'root'); //Your Database username instead of 'root'
-define('DB_PASSWORD', ''); //Your Database Password instead of null/empty
-define('DB_NAME', 'task_manager'); //Your Database Name if it's not 'task_manager'
-
-define('SITEURL', 'http://localhost/task-manager/'); //Update the home URL of the project if you have changed port number or it's live on server
-
-?>
-```
-
-6. Now, Open the project in your browser. It should run perfectly.
-
-## For Sponsor or Projects Enquiry
-1. Email - hi@vijaythapa.com
-
-## Follow Me on
-1. LinkedIn - [vijaythapa](https://www.linkedin.com/in/vijaythapa/ "Vijay Thapa on LinkedIn")
-2. Instagram - [@vijaythapa.code](https://www.instagram/vijaythapa.code/ "Vijay Thapa on Instagram")
-3. Facebook - [@thevijaythapa](https://www.facebook.com/thevijaythapa/ "Vijay Thapa on Facebook")
-5. Twitter - [@thevijaythapa](https://www.twitter.com/thevijaythapa "Vijay Thapa on Twitter")
